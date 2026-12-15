@@ -30,6 +30,22 @@ export const sightingSchema = z
     }));
 export type Sighting = z.infer<typeof sightingSchema>;
 
+export const PLACE_LIMIT = 80;
+export const NOTE_LIMIT = 500;
+
+export const formErrorMessages = {
+    missing: 'To pole jest wymagane.',
+    unknown_cloud: 'Wybrana chmurka nie istnieje.',
+    date_parsing: 'Podaj prawidłową datę.',
+    date_in_future: 'Data obserwacji nie może być późniejsza niż dzisiaj.',
+    already_spotted: 'Ta chmurka została już zaobserwowana tego dnia.',
+};
+
+export const lengthErrorMessages = {
+    place: `Miejsce może mieć najwyżej ${PLACE_LIMIT} znaków.`,
+    note: `Notatka może mieć najwyżej ${NOTE_LIMIT} znaków.`,
+};
+
 function requiredText(message: string) {
     return z.string(message).trim().min(1, message);
 }
@@ -37,20 +53,22 @@ function requiredText(message: string) {
 export function createSightingFormSchema(today: string) {
     return z.object({
         cloudId: requiredText('Wybierz chmurkę.'),
-        spottedOn: z.iso
-            .date({ error: 'Podaj poprawną datę obserwacji.', abort: true })
-            .refine(
-                (date) => date <= today,
-                'Data obserwacji nie może być późniejsza niż dzisiaj.',
-            ),
+        spottedOn: requiredText('Podaj datę obserwacji.')
+            .pipe(
+                z.iso.date({
+                    error: formErrorMessages.date_parsing,
+                    abort: true,
+                }),
+            )
+            .refine((date) => date <= today, formErrorMessages.date_in_future),
         place: requiredText('Podaj miejsce obserwacji.').max(
-            80,
-            'Miejsce może mieć najwyżej 80 znaków.',
+            PLACE_LIMIT,
+            lengthErrorMessages.place,
         ),
         note: z
             .string('Podaj notatkę w formie tekstu.')
             .trim()
-            .max(500, 'Notatka może mieć najwyżej 500 znaków.')
+            .max(NOTE_LIMIT, lengthErrorMessages.note)
             .optional(),
     });
 }
@@ -68,6 +86,7 @@ const fieldNames: Record<
     place: 'place',
     note: 'note',
 };
+export const sightingFormFields = Object.values(fieldNames);
 
 const formErrorTypes = [
     'missing',
