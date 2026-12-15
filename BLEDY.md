@@ -62,4 +62,4 @@ Poprawka: `e53466b` — `fix(cloud-card): avoid repeating the cloud name in link
 
 issue (non-blocking): `src/server/router.ts:144-148` Walidacja daty w `POST /sightings` sprawdza format i wynik `Date.parse()`. Ta funkcja normalizuje część nieistniejących dat, więc API przyjmuje i zapisuje np. `2025-02-30`.
 
-Bez poprawki w backendzie. README wyklucza zmiany w `src/server/`. Przy dodawaniu obserwacji formularz i Server Action powinny sprawdzać datę za pomocą `z.iso.date()` przed wysłaniem jej do API.
+Bez poprawki w backendzie. README wyklucza zmiany w `src/server/`. Przy dodawaniu obserwacji formularz i Server Action sprawdzają datę za pomocą `z.iso.date()` przed wysłaniem jej do API.
