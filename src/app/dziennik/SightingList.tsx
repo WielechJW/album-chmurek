@@ -33,7 +33,7 @@ export async function SightingList({
                     {filtered && <ClearWeatherFilter />}
                 </div>
             ) : (
-                <ol className="grid gap-4 lg:grid-cols-2">
+                <ol className="grid gap-4">
                     {sightings.map((sighting) => (
                         <li key={sighting.id}>
                             <SightingCard sighting={sighting} />
