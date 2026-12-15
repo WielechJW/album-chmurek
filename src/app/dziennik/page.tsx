@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { JournalHeader } from './JournalHeader';
 import { loadJournalSearchParams } from './search-params';
 import { SightingList } from './SightingList';
 import { WeatherFilter } from './WeatherFilter';
@@ -15,13 +16,7 @@ export default async function JournalPage({
 
     return (
         <div className="flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
-                <h1 className="text-2xl font-bold">Dziennik obserwacji</h1>
-                <p className="text-on-surface-variant">
-                    Zobacz, gdzie i kiedy wypatrzono chmurki.
-                </p>
-            </div>
-
+            <JournalHeader />
             <WeatherFilter />
             <SightingList weather={pogoda} />
         </div>
