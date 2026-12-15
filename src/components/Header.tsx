@@ -24,8 +24,21 @@ export async function Header() {
                 </Link>
 
                 <nav aria-label="Główna" className="flex gap-1">
-                    <Button asChild variant="ghost" size="sm">
+                    <Button
+                        asChild
+                        variant="ghost"
+                        size="sm"
+                        className="max-md:px-2"
+                    >
                         <Link href="/kolekcja">Kolekcja</Link>
+                    </Button>
+                    <Button
+                        asChild
+                        variant="ghost"
+                        size="sm"
+                        className="max-md:px-2"
+                    >
+                        <Link href="/dziennik">Dziennik</Link>
                     </Button>
                 </nav>
 
@@ -38,6 +51,7 @@ export async function Header() {
                                 name="role"
                                 value={role}
                                 size="sm"
+                                className="max-md:px-2"
                                 variant={
                                     role === currentRole ? 'primary' : 'ghost'
                                 }
