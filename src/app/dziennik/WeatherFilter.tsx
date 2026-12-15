@@ -48,7 +48,7 @@ export function WeatherFilter() {
     }
 
     return (
-        <fieldset className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:flex lg:flex-wrap">
+        <fieldset className="flex flex-wrap gap-2">
             <legend className="mb-2 font-bold">Pogoda</legend>
             {options.map((weather) => {
                 const selected =
@@ -79,7 +79,7 @@ export function WeatherFilter() {
                     </Button>
                 );
             })}
-            <output className="self-center text-center text-sm text-on-surface-variant">
+            <output className="h-6 w-20 self-center text-sm text-on-surface-variant">
                 {isPending ? 'Filtrowanie…' : ''}
             </output>
         </fieldset>

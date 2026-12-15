@@ -10,7 +10,7 @@ export function SightingCard({ sighting }: { sighting: Sighting }) {
     return (
         <article
             className={cn(
-                'flex h-full items-start gap-3 rounded-3xl border-2 p-4 md:gap-5 md:p-5',
+                'flex h-full flex-wrap items-start gap-3 rounded-3xl border-2 p-4 md:gap-5 md:p-5',
                 rarityCardClassNames[cloud.rarity],
             )}
         >
@@ -21,7 +21,7 @@ export function SightingCard({ sighting }: { sighting: Sighting }) {
                 height={235}
                 className="h-auto w-16 shrink-0 md:w-28"
             />
-            <div className="flex min-w-0 flex-1 flex-col gap-2 wrap-anywhere">
+            <div className="flex min-w-0 grow basis-40 flex-col gap-2 wrap-anywhere">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="text-lg font-bold">{cloud.name}</h2>
                     <RarityBadge rarity={cloud.rarity} />

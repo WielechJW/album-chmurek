@@ -94,7 +94,7 @@ export function SightingForm({
     return (
         <form noValidate onSubmit={handleSubmit(submit)}>
             <fieldset disabled={isSubmitting} className="grid min-w-0 gap-4">
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-4 md:grid-cols-2">
                     <div className="grid min-w-0 gap-1 self-start">
                         <Label htmlFor="cloudId">Chmurka</Label>
                         <Select {...fieldProps('cloudId')}>
@@ -119,7 +119,7 @@ export function SightingForm({
                 </div>
 
                 <div className="grid gap-1">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2">
                         <Label htmlFor="place">Miejsce</Label>
                         <span
                             id="place-hint"
@@ -136,7 +136,7 @@ export function SightingForm({
                 </div>
 
                 <div className="grid gap-1">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2">
                         <Label htmlFor="note">Notatka (opcjonalna)</Label>
                         <span
                             id="note-hint"

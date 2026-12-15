@@ -15,11 +15,11 @@ export default function JournalLoading() {
 
                 <div>
                     <div className="mb-2 h-6 w-20 rounded-full bg-surface-container-variant" />
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:flex lg:flex-wrap">
+                    <div className="flex flex-wrap gap-2">
                         {[null, ...WEATHERS].map((weather) => (
                             <div
                                 key={weather ?? 'all'}
-                                className="h-8 rounded-full bg-surface-container-variant lg:w-28"
+                                className="h-8 w-28 rounded-full bg-surface-container-variant"
                             />
                         ))}
                     </div>

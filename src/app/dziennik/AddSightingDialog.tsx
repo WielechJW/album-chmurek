@@ -41,12 +41,18 @@ export function AddSightingDialog({ clouds, today }: SightingFormOptions) {
         <div className="flex flex-col items-start gap-1 md:items-end">
             <Dialog open={status === 'open'} onOpenChange={changeOpen}>
                 <DialogTrigger asChild>
-                    <Button type="button">
+                    <Button
+                        type="button"
+                        className="h-auto min-h-10 max-w-full whitespace-normal"
+                    >
                         <PlusIcon aria-hidden />
                         Dodaj obserwację
                     </Button>
                 </DialogTrigger>
-                <DialogContent closeDisabled={isSubmitting}>
+                <DialogContent
+                    className="scroll-pb-24 max-md:px-4"
+                    closeDisabled={isSubmitting}
+                >
                     <DialogTitle>Dodaj obserwację</DialogTitle>
                     <DialogDescription>
                         Wybierz chmurkę i zapisz, kiedy i gdzie udało Ci się ją
