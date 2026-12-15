@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { RoleSwitch } from '@/components/RoleSwitch';
 import { Button } from '@/components/ui/button';
 import { setRole } from '@/lib/session/actions';
 import { getRole, roleLabels, roleSchema } from '@/lib/session/role';
@@ -43,24 +44,13 @@ export async function Header() {
                 </nav>
 
                 <form action={setRole} className="ml-auto">
-                    <fieldset className="flex items-center gap-1 rounded-full border-2 border-outline-variant bg-surface-container p-1">
-                        <legend className="sr-only">Rola</legend>
-                        {roleSchema.options.map((role) => (
-                            <Button
-                                key={role}
-                                name="role"
-                                value={role}
-                                size="sm"
-                                className="max-md:px-2"
-                                variant={
-                                    role === currentRole ? 'primary' : 'ghost'
-                                }
-                                aria-pressed={role === currentRole}
-                            >
-                                {roleLabels[role]}
-                            </Button>
-                        ))}
-                    </fieldset>
+                    <RoleSwitch
+                        currentRole={currentRole}
+                        options={roleSchema.options.map((role) => ({
+                            role,
+                            label: roleLabels[role],
+                        }))}
+                    />
                 </form>
             </div>
         </header>

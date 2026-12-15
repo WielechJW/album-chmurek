@@ -5,7 +5,7 @@ export default function JournalLoading() {
         <>
             <output className="sr-only">Ładowanie dziennika obserwacji…</output>
             <div
-                className="flex flex-col gap-6 motion-safe:animate-pulse"
+                className="mx-auto flex max-w-3xl flex-col gap-6 motion-safe:animate-pulse"
                 aria-busy
             >
                 <div className="flex flex-col gap-1">
@@ -25,7 +25,7 @@ export default function JournalLoading() {
                     </div>
                 </div>
 
-                <div className="grid gap-4 lg:grid-cols-2">
+                <div className="grid gap-4">
                     {Array.from({ length: 6 }, (_, index) => (
                         <div
                             key={index}

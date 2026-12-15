@@ -24,6 +24,10 @@ issue (blocking): `src/lib/session/actions.ts:8` Akcja `setRole()` zapisywała d
 
 Poprawka: `15de32d` — `fix(session): validate the role before setting the cookie`
 
+issue (non-blocking): `src/components/Header.tsx:32-50` Po kliknięciu roli przełącznik nie pokazywał, że zmiana trwa. Serwer renderuje wtedy stronę od nowa, co w dzienniku zajmuje około 1,5 s, więc kliknięcie wyglądało na zignorowane. Teraz wybrany przycisk pokazuje wskaźnik ładowania, a czytnik ekranu dostaje komunikat.
+
+Poprawka: `6dc1c89` — `fix(header): show progress while the role changes`
+
 ### Klient API
 
 issue (blocking): `src/lib/api.ts:22-23` Klient zamieniał tablicę pogód na jedną wartość `sunny,rainy`, a pustą tablicę na `weather=`. W obu przypadkach API zwracało 422. Każda wybrana pogoda wymaga osobnego parametru `weather`, a brak wyboru oznacza pominięcie parametru.
