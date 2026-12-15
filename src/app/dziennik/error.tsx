@@ -15,9 +15,11 @@ export default function JournalError({ retry }: { retry: () => void }) {
                 width={165}
                 height={176}
             />
-            <h1 className="text-2xl font-bold" aria-live="assertive">
-                Nie udało się wczytać dziennika
-            </h1>
+            <div role="alert">
+                <h1 className="text-2xl font-bold">
+                    Nie udało się wczytać dziennika
+                </h1>
+            </div>
             <Button
                 type="button"
                 disabled={isPending}

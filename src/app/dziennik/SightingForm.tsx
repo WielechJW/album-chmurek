@@ -92,7 +92,11 @@ export function SightingForm({
     }
 
     return (
-        <form noValidate onSubmit={handleSubmit(submit)}>
+        <form
+            noValidate
+            onSubmit={handleSubmit(submit)}
+            className="flex flex-col gap-4"
+        >
             <fieldset disabled={isSubmitting} className="grid min-w-0 gap-4">
                 <div className="grid gap-4 md:grid-cols-2">
                     <div className="grid min-w-0 gap-1 self-start">
@@ -157,16 +161,23 @@ export function SightingForm({
                         {errors.root.message}
                     </p>
                 )}
-
-                <div className="flex flex-wrap justify-end gap-2">
-                    <DialogClose asChild>
-                        <Button type="button" variant="outline">
-                            Anuluj
-                        </Button>
-                    </DialogClose>
-                    <SightingSubmitButton control={form.control} />
-                </div>
             </fieldset>
+
+            <div className="flex flex-wrap justify-end gap-2">
+                <output className="sr-only">
+                    {isSubmitting ? 'Trwa zapisywanie obserwacji.' : ''}
+                </output>
+                <DialogClose asChild>
+                    <Button
+                        type="button"
+                        variant="outline"
+                        disabled={isSubmitting}
+                    >
+                        Anuluj
+                    </Button>
+                </DialogClose>
+                <SightingSubmitButton control={form.control} />
+            </div>
         </form>
     );
 }

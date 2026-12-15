@@ -17,6 +17,8 @@ import { Button } from '@/components/ui/button';
 import { type Weather, weatherLabels, WEATHERS } from '@/lib/clouds/schemas';
 import { journalSearchParams } from './search-params';
 
+export const allWeatherButtonId = 'pogoda-wszystkie';
+
 const options = [null, ...WEATHERS];
 
 const weatherIcons: Record<Weather, LucideIcon> = {
@@ -61,6 +63,7 @@ export function WeatherFilter() {
                 return (
                     <Button
                         key={weather ?? 'all'}
+                        id={weather === null ? allWeatherButtonId : undefined}
                         type="button"
                         size="sm"
                         variant={selected ? 'primary' : 'outline'}
