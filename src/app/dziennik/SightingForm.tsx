@@ -13,6 +13,7 @@ import {
     PLACE_LIMIT,
     sightingFormFields,
     type SightingFormValues,
+    sightingSaveError,
 } from '@/lib/sightings/schemas';
 import { SightingSubmitButton } from './SightingSubmitButton';
 
@@ -63,9 +64,7 @@ export function SightingForm({
             }
             if (result.message) setError('root', { message: result.message });
         } catch {
-            setError('root', {
-                message: 'Nie udało się zapisać obserwacji. Spróbuj ponownie.',
-            });
+            setError('root', { message: sightingSaveError });
         }
     }
 

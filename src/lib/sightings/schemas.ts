@@ -33,6 +33,9 @@ export type Sighting = z.infer<typeof sightingSchema>;
 export const PLACE_LIMIT = 80;
 export const NOTE_LIMIT = 500;
 
+export const sightingSaveError =
+    'Nie udało się zapisać obserwacji. Spróbuj ponownie.';
+
 export const formErrorMessages = {
     missing: 'To pole jest wymagane.',
     unknown_cloud: 'Wybrana chmurka nie istnieje.',

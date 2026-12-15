@@ -8,8 +8,10 @@ import {
     createSightingFormSchema,
     formErrorMessages,
     lengthErrorMessages,
+    type Sighting,
     sightingFormFields,
     type SightingFormValues,
+    sightingSaveError,
     sightingSchema,
     sightingValidationErrorSchema,
 } from './schemas';
@@ -63,6 +65,7 @@ export async function addSighting(
     }
 
     const { cloudId, spottedOn, place, note } = result.data;
+    let sighting: Sighting;
     try {
         const body = await api.post('/sightings', {
             cloud_id: cloudId,
@@ -70,19 +73,16 @@ export async function addSighting(
             place,
             note,
         });
-        sightingSchema.parse(body);
+        sighting = sightingSchema.parse(body);
     } catch (error) {
         if (error instanceof ApiError && error.status === 422) {
             const fieldErrors = getApiFieldErrors(error.body);
             if (fieldErrors) return { ok: false, fieldErrors };
         }
-        return {
-            ok: false,
-            message: 'Nie udało się zapisać obserwacji. Spróbuj ponownie.',
-        };
+        return { ok: false, message: sightingSaveError };
     }
 
     revalidatePath('/dziennik');
-    revalidatePath(`/kolekcja/${cloudId}`);
+    revalidatePath(`/kolekcja/${encodeURIComponent(sighting.cloud.id)}`);
     return { ok: true };
 }

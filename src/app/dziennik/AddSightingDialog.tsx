@@ -19,30 +19,27 @@ import {
 import { SightingForm, type SightingFormOptions } from './SightingForm';
 
 export function AddSightingDialog({ clouds, today }: SightingFormOptions) {
-    const [open, setOpen] = useState(false);
-    const [saved, setSaved] = useState(false);
+    const [status, setStatus] = useState<'closed' | 'open' | 'saved'>('closed');
     const form = useForm<SightingFormValues>({
         resolver: zodResolver(createSightingFormSchema(today)),
+        values: { cloudId: '', spottedOn: today, place: '', note: '' },
     });
     const { isSubmitting } = form.formState;
 
-    function changeOpen(nextOpen: boolean) {
-        if (isSubmitting) return;
-        if (nextOpen) {
-            form.reset({ cloudId: '', spottedOn: today, place: '', note: '' });
-            setSaved(false);
-        }
-        setOpen(nextOpen);
+    function closeDialog(nextStatus: 'closed' | 'saved') {
+        setStatus(nextStatus);
+        form.reset();
     }
 
-    function onSuccess() {
-        setOpen(false);
-        setSaved(true);
+    function changeOpen(open: boolean) {
+        if (isSubmitting) return;
+        if (open) setStatus('open');
+        else closeDialog('closed');
     }
 
     return (
         <div className="flex flex-col items-start gap-1 md:items-end">
-            <Dialog open={open} onOpenChange={changeOpen}>
+            <Dialog open={status === 'open'} onOpenChange={changeOpen}>
                 <DialogTrigger asChild>
                     <Button type="button">
                         <PlusIcon aria-hidden />
@@ -59,12 +56,12 @@ export function AddSightingDialog({ clouds, today }: SightingFormOptions) {
                         form={form}
                         clouds={clouds}
                         today={today}
-                        onSuccess={onSuccess}
+                        onSuccess={() => closeDialog('saved')}
                     />
                 </DialogContent>
             </Dialog>
             <output className="text-sm text-on-surface-variant empty:sr-only">
-                {saved ? 'Obserwacja zapisana.' : ''}
+                {status === 'saved' ? 'Obserwacja zapisana.' : ''}
             </output>
         </div>
     );
