@@ -2,9 +2,9 @@ import 'server-only';
 import { cache } from 'react';
 import { z } from 'zod';
 import { api, ApiError } from '@/lib/api';
-import { cloudDetailsSchema, cloudSchema } from './schemas';
+import { cloudDetailsSchema, cloudSchema, type Rarity } from './schemas';
 
-export async function getClouds({ rarity }: { rarity: string | null }) {
+export async function getClouds({ rarity }: { rarity: Rarity | null }) {
     const body = await api.get('/clouds', { rarity });
     return z.array(cloudSchema).parse(body);
 }

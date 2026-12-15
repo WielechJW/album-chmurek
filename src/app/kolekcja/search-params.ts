@@ -1,7 +1,8 @@
-import { createLoader, parseAsString } from 'nuqs/server';
+import { createLoader, parseAsStringLiteral } from 'nuqs/server';
+import { RARITIES } from '@/lib/clouds/schemas';
 
 export const collectionSearchParams = {
-    rzadkosc: parseAsString,
+    rzadkosc: parseAsStringLiteral(RARITIES),
 };
 
 export const loadCollectionSearchParams = createLoader(collectionSearchParams);
