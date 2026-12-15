@@ -12,8 +12,11 @@ export const DialogClose = DialogPrimitive.Close;
 export function DialogContent({
     className,
     children,
+    closeDisabled,
     ...props
-}: ComponentProps<typeof DialogPrimitive.Content>) {
+}: ComponentProps<typeof DialogPrimitive.Content> & {
+    closeDisabled?: boolean;
+}) {
     return (
         <DialogPrimitive.Portal>
             <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-scrim" />
@@ -25,7 +28,11 @@ export function DialogContent({
                 {...props}
             >
                 {children}
-                <DialogPrimitive.Close className="absolute top-4 right-4 rounded-full p-1 text-on-surface-variant hover:bg-surface-container-hover hover:text-on-surface">
+                <DialogPrimitive.Close
+                    aria-label="Zamknij"
+                    disabled={closeDisabled}
+                    className="absolute top-4 right-4 rounded-full p-1 text-on-surface-variant hover:bg-surface-container-hover hover:text-on-surface disabled:opacity-50"
+                >
                     <XIcon className="size-5" aria-hidden />
                 </DialogPrimitive.Close>
             </DialogPrimitive.Content>

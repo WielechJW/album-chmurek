@@ -37,7 +37,7 @@ const rawCloudSchema = z.object({
     rarity: raritySchema,
     weather: weatherSchema,
     accessory: z.string().nullable(),
-    fluffiness: z.number().int(),
+    fluffiness: z.number().int().min(1).max(5),
     description: z.string(),
     image_url: z.string(),
 });
